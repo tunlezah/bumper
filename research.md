@@ -2,6 +2,7 @@
 
 Status: research only. No code in this repository was changed.
 Date: 2026-11-14. Repository state researched: `tunlezah/bumper` at `f3115b9`.
+Second pass, same day: section 16 (client-side changes for the auto-empty station, air freshener and mopping) and an unmodified reference copy of deebot-client 18.7.0 in `third_party/deebot-client/`.
 
 This document is written for an implementing agent. It says what a T9+ is on the wire, what this fork already does for it, what is missing, in what order to build it, which repository conventions the change must follow, and how to prove it works. Detailed evidence (full command tables, verbatim data, route diffs, issue summaries) is in `research/appendices/`; this file is meant to be sufficient on its own, and where the two disagree this file wins (see section 14).
 
@@ -22,6 +23,7 @@ This document is written for an implementing agent. It says what a T9+ is on the
 13. Reference implementations and licences
 14. Corrections to the appendices
 15. Sources
+16. Client-side changes: auto-empty station, air freshener, mopping
 
 ---
 
@@ -46,7 +48,7 @@ What "adding the T9+" actually consists of, in priority order:
 
 **Recommended acceptance target: Home Assistant's built-in Ecovacs integration in self-hosted mode.** The official Ecovacs Home app is a separate, much larger project (section 6.3) and should not be in scope for "T9+ support".
 
-**Known limit that Bumper cannot fix:** `deebot-client` has no T9+-specific definition; it treats `lhbd50` as an OZMO T8 AIVI. Home Assistant therefore shows no auto-empty-station or air-freshener entities for a T9+. Raw commands still pass through Bumper, so the station can be driven with custom commands, but entities need an upstream `deebot-client` change (section 6.2).
+**Known limit that Bumper cannot fix:** `deebot-client` has no T9+-specific definition; it treats `lhbd50` as an OZMO T8 AIVI. Home Assistant therefore shows no auto-empty-station or air-freshener entities for a T9+. Raw commands still pass through Bumper, so the station can be driven with custom commands, but entities need a `deebot-client` change. Section 16 outlines that change; a single new hardware-definition file would cover the station switch, the "empty now" button and the air-freshener consumable.
 
 **Before writing code, run the capture in section 11.3 if a robot is available.** It takes an hour and removes the three big unknowns.
 
@@ -384,7 +386,7 @@ Constraints:
 
 What HA will show for a T9+: vacuum entity with start/pause/stop/return, fan speed, rooms, map image, battery, error, statistics, consumables (brush, filter, side brush, unit care), water amount, volume, and switches for advanced mode, continuous cleaning, carpet boost, clean preference and TrueDetect.
 
-What it will not show: auto-empty switch, station state, "empty dustbin" button, air-freshener life span. `deebot-client` gates those on a `station` capability that the T8 AIVI definition lacks. Workarounds: HA's `vacuum.send_command` sends any raw command through the same relay (for example `setAutoEmpty` with `{"act":"start"}`); the durable fix is a T9+-specific hardware definition contributed to `deebot-client`, after confirming on a real robot which station commands the firmware answers.
+What it will not show: auto-empty switch, station state, "empty dustbin" button, air-freshener life span. `deebot-client` gates those on a `station` capability that the T8 AIVI definition lacks. Workarounds: HA's `vacuum.send_command` sends any raw command through the same relay (for example `setAutoEmpty` with `{"act":"start"}`); the durable fix is a T9+-specific hardware definition contributed to `deebot-client`, after confirming on a real robot which station commands the firmware answers. Section 16 lays that out.
 
 ### 6.3 Why the official app is out of scope
 
@@ -695,7 +697,7 @@ tcpdump -i <interface> -w t9plus.pcap host <robot-ip> and '(port 443 or port 888
    - Nothing at all means the handshake failed silently (D-02): go back to the pcap.
 5. **Status page** `http://<bumper>:8007/` should list the robot as connected.
 6. **Home Assistant** per section 6.2. Exercise: start, pause, resume, stop, return to dock, a room clean, fan and water levels, map display, locate.
-7. **Station probes** with `vacuum.send_command`: `getAutoEmpty`; `setAutoEmpty` with `{"enable": 1}`; `setAutoEmpty` with `{"act": "start"}`; `stationAction` with `{"act": 1, "type": 1}`; `getLifeSpan` with `["dModule"]`. Record each reply (`body.code`, data). These decide what to propose to `deebot-client`.
+7. **Station probes** with `vacuum.send_command`: `getAutoEmpty`; `setAutoEmpty` with `{"enable": 1}`; `setAutoEmpty` with `{"act": "start"}`; `stationAction` with `{"act": 1, "type": 1}`; `getLifeSpan` with `["dModule"]`. Record each reply (`body.code`, data). These decide what to propose to `deebot-client`. The full probe list, including mopping and air-freshener probes, is in section 16.5.
 8. **Watch for an hour** with unmatched-request logging if available: OTA polls, uploads, anything answered 404, any reconnect loop or voice prompt.
 9. Only if step 4 fails after TLS succeeds: use a proxy mode (WP8) or mitmproxy per `docs/Sniffing.md` to see the real cloud dialogue.
 
@@ -723,7 +725,7 @@ Pass criteria: robot connects and stays connected for 24 hours; listed in `GetGl
 | Family scope | Add all six worldwide T9-family classes, not only the T9+ |
 | Port 443 | Ship option A (proxy as the documented default) first; schedule option B (in-process) as a follow-up after a spike |
 | Onboarding | Pair with the Ecovacs cloud once, then redirect DNS. No app-less provisioning |
-| Station and air freshener in HA | Out of Bumper's scope; contribute a T9+ definition to `deebot-client` after the capture |
+| Station, air freshener and scrubbing pattern in HA | Out of Bumper's scope. Contribute a T9+ definition to `deebot-client` after the capture (section 16); decide whether to run a locally replaced definition file in the meantime |
 | Firmware updates | Do not update a robot that works locally |
 | How much of MV to port | Ideas and small pieces under GPL-3, with attribution. MV targets Python 3.13+ with a different architecture (aiomqtt helperbot, repository layer); do not transplant modules wholesale |
 
@@ -736,7 +738,7 @@ Pass criteria: robot connects and stays connected for 24 hours; listed in `GetGl
 | `MVladislav/bumper` (active; `main` at `8bf91b9`) | Offline `errno 4200`, tolerant topic handling, clean logs from broadcasts, clock sync, OTA answers, SAN list, nginx/Traefik configs, model compatibility table, sniffing tooling | GPL-3.0 |
 | `edenhaus/bumper` (archived 2025-09-09) | Robot record upsert (`547e6d5`), live-session online status (`91ebc28`), proxy mode (`6fb5e99`, `e7f5d08`), product map in this repository's shape | GPL-3.0 |
 | `bmartin5692/bumper` (upstream, unmaintained since June 2021) | Baseline; issue history | GPL-3.0 |
-| `DeebotUniverse/client.py` | Protocol reference; test fixtures; end-to-end test client | GPL-3.0 |
+| `DeebotUniverse/client.py` (deebot-client) | Protocol reference; test fixtures; end-to-end test client. Release 18.7.0 is copied unmodified into `third_party/deebot-client/` (provenance in `third_party/README.md`) | GPL-3.0-or-later |
 | `mrbungle64/ecovacs-deebot.js` | Second protocol reference; V2 and station commands | GPL-3.0 |
 
 This repository is `GPL-3.0-or-later`. Code from the GPL-3.0 projects can be adapted with attribution. Product-map data in all of them is output of the Ecovacs cloud API; none of the projects states a licence for it, and this repository already ships older data of the same origin.
@@ -799,3 +801,107 @@ Appendices in `research/appendices/`:
 | `H_device_identity_hardware.md` | T9-family classes with verbatim product-map JSON, owner reports, hardware, features, firmware, manuals, glossary |
 | `I_testing_strategy.md` | Existing test coverage, how other projects test, end-to-end feasibility run, test design, capture plan with a pass/fail checklist |
 | `I_payload_corpus.json` | 107 payload samples for fixtures, each with its source |
+| `J_deebot_client_t9plus_changes.md` | Client-side changes for the station, air freshener and mopping: library and Home Assistant internals, wire evidence, candidate definition and its test results, probes, contribution path |
+
+---
+
+## 16. Client-side changes: auto-empty station, air freshener, mopping
+
+Added in a second research pass. Evidence, line references and the full candidate definition are in `research/appendices/J_deebot_client_t9plus_changes.md`.
+
+### 16.1 Where the work is
+
+None of this is Bumper work. Bumper relays commands and broadcasts without reading them, and the relay already carried `getAutoEmpty` and `setAutoEmpty` in the end-to-end run of section 7.2. The work is in two other projects:
+
+- **deebot-client**, the library Home Assistant uses. Release 18.7.0, the one Home Assistant pins, is copied unmodified into `third_party/deebot-client/` so the changes can be planned against the exact code. It is a reference copy: nothing in Bumper imports, builds or tests it (`third_party/README.md`).
+- **Home Assistant's `ecovacs` integration**, which turns the library's capabilities into entities.
+
+A feature shows up in Home Assistant when three things line up: the library has a command and event for it; the hardware definition for the robot's class declares it; and Home Assistant has an entity for that capability. Each device class has one definition module in `deebot_client/hardware/`. For the T9 family these are symbolic links to the OZMO T8 AIVI definition (`lhbd50.py` → `um2ywg.py` → `x5d34r.py`), which declares no station, no air freshener and no scrubbing pattern.
+
+### 16.2 State today and change needed, per feature
+
+| Feature | Today for a T9+ | Library has the pieces? | Home Assistant has the entity? | Change needed |
+|---|---|---|---|---|
+| Water flow level, mop attached, no-mop zones | **Works** | yes | yes | none |
+| Auto-empty on/off | missing | yes (`getAutoEmpty`, `setAutoEmpty`) | yes (switch) | Declare a station in the T9+ definition |
+| "Empty now" | missing | **partly**: the library only knows `stationAction`; T8+/T9+ firmware is reported to want `setAutoEmpty` with `{"act": "start"}` | yes (button) | One small new command class, plus the declaration |
+| Station state | missing | yes, but the field is mandatory and T9 firmware may have no state command | yes (sensor) | Declare with no refresh command, or make the field optional in the library and Home Assistant |
+| Auto-empty frequency | missing | yes | yes (select) | Only if the firmware has the setting. If it does not, Home Assistant would show a select with no options until a small Home Assistant change hides it |
+| "Dust bag full" | missing | no: the `status` field of the reply is ignored | no | New event field in the library, new binary sensor in Home Assistant |
+| Air-freshener consumable (life span and reset) | missing | yes (`LifeSpan.AIR_FRESHENER`, wire name `dModule`) | yes (sensor and reset button, translations included) | Add it to the definition's life-span list. Nothing else |
+| Air-freshener on/off | missing | **no. The command is not known to any library** | no | Find the command on a real robot first; then a new command pair, event and capability in the library, and a new switch in Home Assistant |
+| Scrubbing pattern (OZMO Pro quick / deep) | missing | half: the library parses and can send `sweepType`, but no capability exposes it | no | New capability field in the library, declaration, new select in Home Assistant |
+
+### 16.3 The changes, by layer
+
+**A. One hardware definition file (no library or Home Assistant change).** Give `lhbd50` a real module in place of the link and point `um2ywg` at it. Starting from `x5d34r.py`:
+
+- add `LifeSpan.AIR_FRESHENER` to the life-span types and to the `GetLifeSpan` list;
+- add a `station` block with the existing `GetAutoEmpty` / `SetAutoEmpty`, an action limited to "empty dustbin", and a state capability;
+- define, in the same file, a small execute command that sends `setAutoEmpty` with `{"act": "start"}` and accepts the library's `StationAction` argument, so it fits the existing capability type.
+
+This candidate was built in a scratch area and loaded into the published deebot-client 18.7.0 (not committed as code; the complete diff is in appendix J section 6). Verified by execution:
+
+- it loads, and other classes are unaffected;
+- the life-span request becomes `["brush","heap","sideBrush","unitCare","dModule"]`;
+- "empty now" sends `setAutoEmpty` `{"act": "start"}`, and the switch sends `{"enable": 1}` or `{"enable": 0}`;
+- evaluated against Home Assistant's own entity conditions, it yields an Auto-empty switch, an "Empty dustbin" button, a Station state sensor, an Air freshener lifespan sensor with its reset button, and everything a T9+ has today.
+
+Its rough edges: the Station state sensor stays "unknown" unless the robot pushes its state, and the Auto-empty frequency select appears with no options.
+
+**B. Library changes in deebot-client.**
+
+1. Station capability shape: allow a station without a state command and without frequencies (`CapabilityStation`, `capabilities.py:235-244`).
+2. Read `status` from the auto-empty reply (0 disabled, 1 enabled, 2 bag not full, 5 bag needs changing, per ecovacs-deebot.js). Today's handler also fails with a `KeyError` if a message lacks `enable`.
+3. Scrubbing pattern: an optional `sweep_type` field on `CapabilityWater`. The setter needs care, because `SetWaterInfo` refuses a call without a flow level.
+4. Air-freshener switch: a get/set command pair, an event and a settings capability, modelled on an existing 23-line enable command (`commands/json/sweep_mode.py`). Blocked on knowing the wire command.
+5. Tests for each: a case in `tests/hardware/test_init.py` and command tests under `tests/commands/json/`.
+
+**C. Home Assistant changes.** Needed only for entities that do not exist yet: a "Scrubbing pattern" select, an air-freshener switch, a "dust bag full" binary sensor, and hiding the frequency select when there are no options. Each is an entity description plus translation, icon and snapshot tests, in a Home Assistant core pull request that follows a deebot-client release.
+
+**Not applicable to the T9 family:** mop-only mode, work modes, mop washing and drying, round-mop life span. They belong to later models with washing stations and must not be declared.
+
+**Do not link `lhbd50` to the T10 PLUS definition** (as `626v6g` already is). That file also switches the map-set command to its V2 form, drops clean logs, and adds OTA, efficiency mode and voice assistant; none of that is established for T9 firmware.
+
+### 16.4 What is known and what is not
+
+| Question | Status |
+|---|---|
+| T8+/T9+ auto-empty uses `getAutoEmpty`, `setAutoEmpty` `{"enable"}`, and `setAutoEmpty` `{"act": "start"}` | Verified in ecovacs-deebot.js code; Reported working by a T8+ owner through ioBroker; not seen on a T9+ here |
+| T9+ firmware also answers `stationAction` / `getStationState` | Unknown |
+| T9+ has an auto-empty frequency setting | Unknown |
+| `getLifeSpan` with `dModule` works on a T9+ | Reported (ecovacs-deebot.js and ioBroker request it); behaviour with no capsule inserted Unknown. A reply with `total: 0` would make the library fail the whole life-span refresh |
+| Air-freshener on/off command | Unknown. Its state appears only as `aromamode` in the telemetry broadcast `onFwBuryPoint-bd_setting`; ecovacs-deebot.js has a handler for a `DModule` message with `enabled` and `status`, which hints at `getDModule` / `setDModule`. That is a hypothesis |
+| T9+ reports and accepts `sweepType` | Unknown (documented in ecovacs-deebot.js for the OZMO T8 AIVI) |
+| `lhbd50` and `um2ywg` behave the same | Inferred (same app UI id and same library definition) |
+
+### 16.5 Finding the answers on a real robot
+
+**While the robot is still on the Ecovacs cloud.** This is the only way to learn the air-freshener command, because the official app does not work against Bumper. deebot-client overhears commands the app sends to the robot and logs, at debug level, `Command <name> does not support p2p handling (yet)` for any it does not model. Run Home Assistant's Ecovacs integration in normal cloud mode with debug logging for `deebot_client`, then in the app toggle the air freshener, change the scrubbing pattern, press "empty now" and change the auto-empty setting. The log gives the command names. For payloads, subscribe to the same topic with an MQTT client using the library's credentials (appendix J section 7.1).
+
+**Once on Bumper.** Send these with Home Assistant's `vacuum.send_command` and read the replies in Bumper's debug log (logger `helperbot`):
+
+| Probe | Answers |
+|---|---|
+| `getWaterInfo` with the OZMO Pro plate attached | Are `sweepType` and `type` reported? |
+| `setWaterInfo` `{"amount": 2, "sweepType": 2}`, then `{"sweepType": 1}` alone | Is the pattern settable, and without a flow level? |
+| `getAutoEmpty` | Which fields: `enable`, `status`, `frequency`? |
+| `setAutoEmpty` `{"enable": 1}`; `{"act": "start"}`; `{"enable": 1, "frequency": "auto"}` | Switch, "empty now", frequency |
+| `stationAction` `{"act": 1, "type": 1}`; `getStationState` | Does T9 firmware speak the T10-style commands? |
+| `getLifeSpan` `["dModule"]`, then all five types, then `["dustBag"]` | Consumables; behaviour with no capsule |
+| `getDModule`; `setDModule` `{"enable": 1}` | The air-freshener hypothesis |
+| Watch `onAutoEmpty`, `onStationState`, `onWaterInfo`, `onFwBuryPoint-bd_setting` during a clean and an empty cycle | What the robot pushes by itself |
+
+### 16.6 Getting a change into use
+
+- **Upstream.** deebot-client is contribution-only: maintainers review pull requests but take no feature requests. A T9+ contribution is the definition file, any new command and capability code, tests, and evidence from a real robot. Development needs Python 3.14 and a Rust toolchain; work from a clone of upstream, not from the copy in `third_party/`. A release follows, then a Home Assistant pull request bumping the pinned version, and separate Home Assistant pull requests for new entities.
+- **Interim.** In an installed package the definition files are ordinary files, so a self-contained candidate can replace `deebot_client/hardware/lhbd50.py` in Home Assistant's Python environment. Layer A is deliberately a single file for this reason. A Home Assistant update reinstalls the package and removes it. Features that need new entities cannot be had this way.
+- **Today, with no change at all.** `vacuum.send_command` reaches every command above through Bumper, so an automation can already call `setAutoEmpty` with `{"act": "start"}`.
+
+### 16.7 Suggested order
+
+1. Discover commands while on the cloud (16.5, first part). This is the only step that cannot be done later.
+2. Move the robot to Bumper and run the probes (16.5, second part).
+3. Write the definition file (layer A) from the probe results and run it locally.
+4. Contribute it upstream with the probe evidence; then the library changes of layer B; then the Home Assistant entities of layer C.
+5. In Bumper, extend the test fake robot (section 11.2) to answer `getAutoEmpty`, `setAutoEmpty`, `getLifeSpan` with `dModule`, and `getWaterInfo` with `sweepType`.

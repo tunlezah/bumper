@@ -1,0 +1,99 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.1
+    hooks:
+      - id: ruff-check
+        args:
+          - --fix
+          - --unsafe-fixes
+      - id: ruff-format
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.3
+    hooks:
+      - id: codespell
+        args:
+          - --ignore-words-list=deebot,MapP
+          - --quiet-level=2
+          - --exclude-file=deebot_client/util/continents.py
+          - --exclude-file=tests/data/map/test_2.py
+        exclude_types:
+          - csv
+          - json
+        exclude: ^uv.lock$
+  - repo: builtin
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+      - id: check-executables-have-shebangs
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: no-commit-to-branch
+        args: [--branch, main, --branch, dev]
+  # - repo: https://github.com/doublify/pre-commit-rust
+  #   rev: v1.0
+  #   hooks:
+  #     - id: fmt
+  #       name: Rust format
+  #       language: rust
+  #     - id: cargo-check
+  #       name: Rust check
+  #       language: rust
+  #     - id: clippy
+  #       name: Rust clippy
+  #       language: rust
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.9.10
+    hooks:
+      - id: prettier
+        language: node
+        additional_dependencies:
+          - prettier@3.9.10
+          - prettier-plugin-sort-json@4.2.0
+        exclude_types:
+          - python
+        exclude: ^uv.lock$
+  - repo: https://github.com/adrienverge/yamllint.git
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+  - repo: local
+    hooks:
+      - id: rust-fmt
+        name: Rust format
+        entry: cargo fmt --all
+        language: system
+        types:
+          - rust
+        pass_filenames: false
+      - id: rust-check
+        name: Rust check
+        entry: cargo check --lib --all-features --all-targets
+        args: ["--"]
+        language: system
+        types:
+          - rust
+        pass_filenames: false
+      - id: rust-clippy
+        name: Rust clippy
+        entry: cargo clippy --all --all-features --all-targets -- -D warnings
+        language: system
+        types:
+          - rust
+        pass_filenames: false
+      # Run mypy through our wrapper script in order to get the possible
+      # pyenv and/or virtualenv activated; it may not have been e.g. if
+      # committing from a GUI tool that was not launched from an activated
+      # shell.
+      - id: mypy
+        name: Check with mypy
+        entry: scripts/run-in-env.sh mypy
+        language: script
+        types:
+          - python
+        require_serial: true
+      - id: verifyNoGetLogger
+        name: Verify no getLogger usages
+        entry: scripts/check_getLogger.sh
+        language: script
+        require_serial: true

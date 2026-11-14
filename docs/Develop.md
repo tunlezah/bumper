@@ -16,6 +16,8 @@ As features and functions are added, be sure to add tests to keep the test cover
 | `tests/harness/` | Characterisation harness and its golden files |
 | `Dockerfile`, `docker/`, `scripts/docker-smoke.sh` | The container image and its smoke test |
 | `docs/`, `mkdocs.yml`, `.readthedocs.yaml` | This documentation |
+| `research.md`, `research/` | Research notes for adding the DEEBOT T9+ (not part of the built documentation) |
+| `third_party/` | Unmodified reference copies of other projects, currently the deebot-client release Home Assistant uses. Not imported, built, tested or shipped by Bumper; see `third_party/README.md` |
 
 # Testing
 Bumper uses pytest. There are two suites:

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "commitMessagePrefix": "⬆️",
+  "configMigration": true,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "datasourceTemplate": "rust-version",
+      "depNameTemplate": "rust",
+      "description": "Update rust-version in Cargo.toml",
+      "managerFilePatterns": ["/(^|/)Cargo\\.toml$/"],
+      "matchStrings": ["rust-version\\s*=\\s*\"(?<currentValue>[^\"]+)\""]
+    }
+  ],
+  "dependencyDashboard": true,
+  "labels": ["dependencies", "no-stale"],
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "addLabels": ["python"],
+      "matchManagers": ["pep621"]
+    },
+    {
+      "matchDepTypes": ["dev"],
+      "matchManagers": ["pep621"],
+      "rangeStrategy": "pin"
+    },
+    {
+      "addLabels": ["github_actions"],
+      "matchManagers": ["github-actions"],
+      "rangeStrategy": "pin"
+    },
+    {
+      "addLabels": ["rust"],
+      "matchManagers": ["cargo"]
+    },
+    {
+      "addLabels": ["rust"],
+      "groupName": "Rust toolchain",
+      "matchDatasources": ["rust-version"],
+      "matchDepNames": ["rust"]
+    }
+  ],
+  "pre-commit": {
+    "enabled": true
+  }
+}
