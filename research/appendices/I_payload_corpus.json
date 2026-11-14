@@ -1,0 +1,2774 @@
+{
+ "_about": "Payload corpus for a T9+-like (lhbd50, MQTT+JSON) robot. Every entry cites its source; 'provenance' says how literal it is. Nothing here was captured from a real T9+ - see I_testing_strategy.md section 3.",
+ "_provenance_legend": {
+  "observed": "bytes seen in this session's probe run (deebot-client 18.7.0 -> Bumper copy -> fake robot)",
+  "verbatim": "payload literal copied unchanged from the cited source",
+  "assembled": "body.data from the cited test; the common envelope added from the test helper the test itself uses",
+  "reconstructed": "values from a recorded event sequence, wire field names from the client's parser",
+  "library-generated": "produced by deebot-client's own command class",
+  "synthetic": "constructed by the research agent; do not treat as protocol evidence"
+ },
+ "_topic_placeholders": {
+  "did": "robot device id",
+  "res": "robot resource (4 chars on real robots)",
+  "reqid": "helperbot request id (4 random letters, bumper_confserver_portal_iot.py:32)"
+ },
+ "entries": [
+  {
+   "command": "charge",
+   "direction": "request",
+   "topic_template": "iot/p2p/charge/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642763.972688,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": {
+      "act": "go"
+     }
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/charge.py:24 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 99,
+   "note": "observed topic: iot/p2p/charge/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/OdNu/j"
+  },
+  {
+   "command": "clean",
+   "direction": "request",
+   "topic_template": "iot/p2p/clean/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642762.7532117,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": {
+      "act": "start",
+      "type": "auto"
+     }
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/clean.py:24 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 117,
+   "note": "observed topic: iot/p2p/clean/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/IaYO/j"
+  },
+  {
+   "command": "getAutoEmpty",
+   "direction": "request",
+   "topic_template": "iot/p2p/getAutoEmpty/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642773.0999146,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/auto_empty.py:17 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 71,
+   "note": "observed topic: iot/p2p/getAutoEmpty/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/YMuL/j"
+  },
+  {
+   "command": "getBattery",
+   "direction": "request",
+   "topic_template": "iot/p2p/getBattery/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/battery.py:13 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 71,
+   "note": "observed topic: iot/p2p/getBattery/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/RfgH/j"
+  },
+  {
+   "command": "getCachedMapInfo",
+   "direction": "request",
+   "topic_template": "iot/p2p/getCachedMapInfo/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.8461933,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/map/cached_map_info.py:21 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 71,
+   "note": "observed topic: iot/p2p/getCachedMapInfo/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/kNcK/j"
+  },
+  {
+   "command": "getChargeState",
+   "direction": "request",
+   "topic_template": "iot/p2p/getChargeState/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642758.1600018,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/charge_state.py:21 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 71,
+   "note": "observed topic: iot/p2p/getChargeState/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/syjf/j"
+  },
+  {
+   "command": "getCleanInfo",
+   "direction": "request",
+   "topic_template": "iot/p2p/getCleanInfo/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642758.263959,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/clean.py:119 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 70,
+   "note": "observed topic: iot/p2p/getCleanInfo/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/dbrQ/j"
+  },
+  {
+   "command": "getError",
+   "direction": "request",
+   "topic_template": "iot/p2p/getError/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6459062,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/error.py:21 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 71,
+   "note": "observed topic: iot/p2p/getError/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/sTgY/j"
+  },
+  {
+   "command": "getLifeSpan",
+   "direction": "request",
+   "topic_template": "iot/p2p/getLifeSpan/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.7410476,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": [
+      "brush",
+      "heap",
+      "sideBrush",
+      "unitCare"
+     ]
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/life_span.py:26 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 127,
+   "note": "observed topic: iot/p2p/getLifeSpan/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/EpCH/j"
+  },
+  {
+   "command": "getMajorMap",
+   "direction": "request",
+   "topic_template": "iot/p2p/getMajorMap/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.8469484,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/map/major_map.py:26 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 71,
+   "note": "observed topic: iot/p2p/getMajorMap/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/JDHj/j"
+  },
+  {
+   "command": "getMapSet",
+   "direction": "request",
+   "topic_template": "iot/p2p/getMapSet/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.9511814,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": {
+      "mid": "1132127808",
+      "type": "ar"
+     }
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/map/__init__.py:53 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 120,
+   "note": "observed topic: iot/p2p/getMapSet/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/PSWs/j"
+  },
+  {
+   "command": "getMapSubSet",
+   "direction": "request",
+   "topic_template": "iot/p2p/getMapSubSet/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642758.0561836,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": {
+      "mid": "1132127808",
+      "msid": "8",
+      "type": "ar",
+      "mssid": "7"
+     }
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/map/__init__.py:153 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 143,
+   "note": "observed topic: iot/p2p/getMapSubSet/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/bMzQ/j"
+  },
+  {
+   "command": "getMapTrace",
+   "direction": "request",
+   "topic_template": "iot/p2p/getMapTrace/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.8540943,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": {
+      "pointCount": 200,
+      "traceStart": 0
+     }
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/map/__init__.py:324 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 121,
+   "note": "observed topic: iot/p2p/getMapTrace/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/FpzK/j"
+  },
+  {
+   "command": "getMinorMap",
+   "direction": "request",
+   "topic_template": "iot/p2p/getMinorMap/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642769.892009,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": {
+      "mid": "1132127808",
+      "type": "ol",
+      "pieceIndex": 27
+     }
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/map/__init__.py:370 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 135,
+   "note": "observed topic: iot/p2p/getMinorMap/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/kVwW/j"
+  },
+  {
+   "command": "getNetInfo",
+   "direction": "request",
+   "topic_template": "iot/p2p/getNetInfo/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.5317106,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/network.py:24 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 71,
+   "note": "observed topic: iot/p2p/getNetInfo/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/KeLG/j"
+  },
+  {
+   "command": "getPos",
+   "direction": "request",
+   "topic_template": "iot/p2p/getPos/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.5312343,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": [
+      "chargePos",
+      "deebotPos"
+     ]
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/pos.py:20 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 113,
+   "note": "observed topic: iot/p2p/getPos/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/goSQ/j"
+  },
+  {
+   "command": "getSpeed",
+   "direction": "request",
+   "topic_template": "iot/p2p/getSpeed/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.740224,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/fan_speed.py:22 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 70,
+   "note": "observed topic: iot/p2p/getSpeed/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/Cjly/j"
+  },
+  {
+   "command": "getStats",
+   "direction": "request",
+   "topic_template": "iot/p2p/getStats/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.531523,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/stats.py:19 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 70,
+   "note": "observed topic: iot/p2p/getStats/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/dJNn/j"
+  },
+  {
+   "command": "getTotalStats",
+   "direction": "request",
+   "topic_template": "iot/p2p/getTotalStats/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.7497406,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/stats.py:41 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 71,
+   "note": "observed topic: iot/p2p/getTotalStats/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/MrKO/j"
+  },
+  {
+   "command": "getVolume",
+   "direction": "request",
+   "topic_template": "iot/p2p/getVolume/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642767.2425344,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/volume.py:21 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 71,
+   "note": "observed topic: iot/p2p/getVolume/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/kKUr/j"
+  },
+  {
+   "command": "getWaterInfo",
+   "direction": "request",
+   "topic_template": "iot/p2p/getWaterInfo/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642765.210807,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/water_info.py:29 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 70,
+   "note": "observed topic: iot/p2p/getWaterInfo/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/sEkF/j"
+  },
+  {
+   "command": "playSound",
+   "direction": "request",
+   "topic_template": "iot/p2p/playSound/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642768.0553014,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": {
+      "count": 1,
+      "sid": 30
+     }
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/play_sound.py:11 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 108,
+   "note": "observed topic: iot/p2p/playSound/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/NZav/j"
+  },
+  {
+   "command": "setAutoEmpty",
+   "direction": "request",
+   "topic_template": "iot/p2p/setAutoEmpty/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642773.5057075,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": {
+      "enable": 0
+     }
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/auto_empty.py:23 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 100,
+   "note": "observed topic: iot/p2p/setAutoEmpty/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/moZj/j"
+  },
+  {
+   "command": "setRelocationState",
+   "direction": "request",
+   "topic_template": "iot/p2p/setRelocationState/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642768.4607997,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": {
+      "mode": "manu"
+     }
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/relocation.py:11 (command class) + deebot_client/commands/json/common.py:44-57 (header); captured in scratchpad/agentI/feas/out/probe1.json",
+   "provenance": "observed: exact bytes the fake lhbd50 robot received from Bumper's helperbot when deebot-client 18.7.0 issued the command (probe run, this session)",
+   "payload_bytes": 103,
+   "note": "observed topic: iot/p2p/setRelocationState/helperbot/bumper/helperbot/E0000T9PLUS000000001/lhbd50/Gy2C/q/LToM/j"
+  },
+  {
+   "command": "getAdvancedMode",
+   "direction": "request",
+   "topic_template": "iot/p2p/getAdvancedMode/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/advanced_mode.py:13 + commands/json/common.py:44-57",
+   "provenance": "library-generated: deebot-client 18.7.0 GetAdvancedMode._get_payload(), header.ts fixed",
+   "payload_bytes": 71
+  },
+  {
+   "command": "getCarpertPressure",
+   "direction": "request",
+   "topic_template": "iot/p2p/getCarpertPressure/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/carpet.py:13 + commands/json/common.py:44-57",
+   "provenance": "library-generated: deebot-client 18.7.0 GetCarpetAutoFanBoost._get_payload(), header.ts fixed",
+   "payload_bytes": 71
+  },
+  {
+   "command": "getTrueDetect",
+   "direction": "request",
+   "topic_template": "iot/p2p/getTrueDetect/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/true_detect.py:13 + commands/json/common.py:44-57",
+   "provenance": "library-generated: deebot-client 18.7.0 GetTrueDetect._get_payload(), header.ts fixed",
+   "payload_bytes": 71
+  },
+  {
+   "command": "getMultiMapState",
+   "direction": "request",
+   "topic_template": "iot/p2p/getMultiMapState/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/multimap_state.py:13 + commands/json/common.py:44-57",
+   "provenance": "library-generated: deebot-client 18.7.0 GetMultimapState._get_payload(), header.ts fixed",
+   "payload_bytes": 71
+  },
+  {
+   "command": "getCleanCount",
+   "direction": "request",
+   "topic_template": "iot/p2p/getCleanCount/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/clean_count.py:21 + commands/json/common.py:44-57",
+   "provenance": "library-generated: deebot-client 18.7.0 GetCleanCount._get_payload(), header.ts fixed",
+   "payload_bytes": 71
+  },
+  {
+   "command": "getCleanPreference",
+   "direction": "request",
+   "topic_template": "iot/p2p/getCleanPreference/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/clean_preference.py:13 + commands/json/common.py:44-57",
+   "provenance": "library-generated: deebot-client 18.7.0 GetCleanPreference._get_payload(), header.ts fixed",
+   "payload_bytes": 71
+  },
+  {
+   "command": "getBreakPoint",
+   "direction": "request",
+   "topic_template": "iot/p2p/getBreakPoint/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/continuous_cleaning.py:13 + commands/json/common.py:44-57",
+   "provenance": "library-generated: deebot-client 18.7.0 GetContinuousCleaning._get_payload(), header.ts fixed",
+   "payload_bytes": 71
+  },
+  {
+   "command": "getOta",
+   "direction": "request",
+   "topic_template": "iot/p2p/getOta/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/ota.py:22 + commands/json/common.py:44-57",
+   "provenance": "library-generated: deebot-client 18.7.0 GetOta._get_payload(), header.ts fixed",
+   "payload_bytes": 71,
+   "note": "NOT part of deebot-client's lhbd50 capability set (hardware/lhbd50.py); included because the Ecovacs app / ecovacs-deebot-js use it for the T9 generation"
+  },
+  {
+   "command": "getCleanInfo_V2",
+   "direction": "request",
+   "topic_template": "iot/p2p/getCleanInfo_V2/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/clean.py:170 + commands/json/common.py:44-57",
+   "provenance": "library-generated: deebot-client 18.7.0 GetCleanInfoV2._get_payload(), header.ts fixed",
+   "payload_bytes": 71,
+   "note": "NOT part of deebot-client's lhbd50 capability set (hardware/lhbd50.py); included because the Ecovacs app / ecovacs-deebot-js use it for the T9 generation"
+  },
+  {
+   "command": "clean_V2",
+   "direction": "request",
+   "topic_template": "iot/p2p/clean_V2/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": {
+      "act": "start",
+      "content": {
+       "type": "auto"
+      }
+     }
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/clean.py:81 + commands/json/common.py:44-57",
+   "provenance": "library-generated: deebot-client 18.7.0 CleanV2._get_payload(), header.ts fixed",
+   "payload_bytes": 129,
+   "note": "NOT part of deebot-client's lhbd50 capability set (hardware/lhbd50.py); included because the Ecovacs app / ecovacs-deebot-js use it for the T9 generation"
+  },
+  {
+   "command": "getAutoEmpty",
+   "direction": "request",
+   "topic_template": "iot/p2p/getAutoEmpty/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/auto_empty.py:17 + commands/json/common.py:44-57",
+   "provenance": "library-generated: deebot-client 18.7.0 GetAutoEmpty._get_payload(), header.ts fixed",
+   "payload_bytes": 71,
+   "note": "NOT part of deebot-client's lhbd50 capability set (hardware/lhbd50.py); included because the Ecovacs app / ecovacs-deebot-js use it for the T9 generation"
+  },
+  {
+   "command": "setAutoEmpty",
+   "direction": "request",
+   "topic_template": "iot/p2p/setAutoEmpty/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": {
+      "enable": 1,
+      "frequency": "auto"
+     }
+    }
+   },
+   "source": "deebot-client/deebot_client/commands/json/auto_empty.py:23 + commands/json/common.py:44-57",
+   "provenance": "library-generated: deebot-client 18.7.0 SetAutoEmpty._get_payload(), header.ts fixed",
+   "payload_bytes": 119,
+   "note": "NOT part of deebot-client's lhbd50 capability set (hardware/lhbd50.py); included because the Ecovacs app / ecovacs-deebot-js use it for the T9 generation"
+  },
+  {
+   "command": "getSleep",
+   "direction": "request",
+   "topic_template": "iot/p2p/getSleep/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    }
+   },
+   "source": "ecovacs-deebot-js/library/commands/info.js:171-174 (command name, no arguments)",
+   "provenance": "synthetic: command name from the JS library, header in deebot-client's request shape",
+   "payload_bytes": 71
+  },
+  {
+   "command": "getSched_V2",
+   "direction": "request",
+   "topic_template": "iot/p2p/getSched_V2/helperbot/bumper/helperbot/{did}/lhbd50/{res}/q/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": "1",
+     "ts": 1794642757.6370773,
+     "tzm": 480,
+     "ver": "0.0.50"
+    },
+    "body": {
+     "data": {
+      "type": 1
+     }
+    }
+   },
+   "source": "ecovacs-deebot-js/library/commands/info.js:685-691 (command name and args {type: 1})",
+   "provenance": "synthetic: name/args from the JS library, envelope in deebot-client's request shape",
+   "payload_bytes": 98
+  },
+  {
+   "command": "getBattery",
+   "direction": "response",
+   "topic_template": "iot/p2p/getBattery/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "value": 49,
+      "isLow": 0
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_battery.py:12-16",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 156,
+   "note": "parametrised percentage=49"
+  },
+  {
+   "command": "getChargeState",
+   "direction": "response",
+   "topic_template": "iot/p2p/getChargeState/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "isCharging": 0,
+      "mode": "slot"
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_charge_state.py:22-22",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 164
+  },
+  {
+   "command": "getChargeState",
+   "direction": "response",
+   "topic_template": "iot/p2p/getChargeState/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": "30007",
+     "msg": "fail"
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_charge_state.py:35-45",
+   "provenance": "assembled: body verbatim (code parametrised '30007'), header from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 134,
+   "note": "error code 30007 is mapped to State.DOCKED by the client (already charging)"
+  },
+  {
+   "command": "getCleanInfo",
+   "direction": "response",
+   "topic_template": "iot/p2p/getCleanInfo/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "trigger": "none",
+      "state": "idle"
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_clean.py:32-32",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 167
+  },
+  {
+   "command": "getCleanInfo_V2",
+   "direction": "response",
+   "topic_template": "iot/p2p/getCleanInfo_V2/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "trigger": "none",
+      "state": "washing",
+      "cleanState": {
+       "cid": "122",
+       "router": "plan",
+       "motionState": "pause",
+       "content": {
+        "subContent": {
+         "type": "auto"
+        }
+       },
+       "cmode": 2
+      }
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_clean.py:44-54",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 286,
+   "note": "V2 shape; not in deebot-client's lhbd50 capability set"
+  },
+  {
+   "command": "clean",
+   "direction": "response",
+   "topic_template": "iot/p2p/clean/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok"
+    }
+   },
+   "source": "deebot-client/tests/commands/json/__init__.py:57-59 (assert_execute_command success case)",
+   "provenance": "assembled: get_request_json(get_success_body()) without data, deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 126
+  },
+  {
+   "command": "charge",
+   "direction": "response",
+   "topic_template": "iot/p2p/charge/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok"
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_charge.py:31",
+   "provenance": "assembled: success body without data",
+   "payload_bytes": 126
+  },
+  {
+   "command": "charge",
+   "direction": "response",
+   "topic_template": "iot/p2p/charge/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 30007,
+     "msg": "ok"
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_charge.py:17-25,32",
+   "provenance": "assembled: _prepare_json(30007)",
+   "payload_bytes": 130,
+   "note": "robot already docked"
+  },
+  {
+   "command": "getStats",
+   "direction": "response",
+   "topic_template": "iot/p2p/getStats/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "body": {
+     "code": 0,
+     "data": {
+      "area": 0,
+      "cid": "111",
+      "start": "1569378657",
+      "time": 6,
+      "type": "auto"
+     },
+     "msg": "ok"
+    },
+    "header": {
+     "fwVer": "1.6.4",
+     "hwVer": "0.1.1",
+     "pri": 1,
+     "ts": "1569380074036",
+     "tzm": 480,
+     "ver": "0.0.1"
+    }
+   },
+   "source": "/home/user/bumper/tests/test_mqttserver.py:339 (same string in bumper-edenhaus/tests/test_mqttserver.py:238)",
+   "provenance": "verbatim: complete robot answer as used in Bumper's own helperbot test (OZMO 950 era, fwVer 1.6.4)",
+   "payload_bytes": 200
+  },
+  {
+   "command": "getTotalStats",
+   "direction": "response",
+   "topic_template": "iot/p2p/getTotalStats/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "area": 1215,
+      "time": 107820,
+      "count": 58
+     }
+    }
+   },
+   "source": "field names: ecovacs-deebot-js/library/commands/info.js:693-695 (area, time, count); deebot-client/deebot_client/commands/json/stats.py:41",
+   "provenance": "synthetic: values invented, field names from sources",
+   "payload_bytes": 172
+  },
+  {
+   "command": "getLifeSpan",
+   "direction": "response",
+   "topic_template": "iot/p2p/getLifeSpan/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": [
+      {
+       "type": "brush",
+       "left": 17979,
+       "total": 18000
+      },
+      {
+       "type": "heap",
+       "left": 7179,
+       "total": 7200
+      },
+      {
+       "type": "sideBrush",
+       "left": 8977,
+       "total": 9000
+      },
+      {
+       "type": "unitCare",
+       "left": 265,
+       "total": 1800
+      },
+      {
+       "type": "roundMop",
+       "left": 6820,
+       "total": 9000
+      },
+      {
+       "type": "dModule",
+       "left": 17537,
+       "total": 18000
+      },
+      {
+       "type": "uv",
+       "left": 898586,
+       "total": 900000
+      },
+      {
+       "type": "humidify",
+       "left": 191547,
+       "total": 194400
+      },
+      {
+       "type": "wbCare",
+       "left": 22260,
+       "total": 43200
+      },
+      {
+       "type": "autoWater_cleaningFluid",
+       "left": 86400,
+       "total": 86400
+      },
+      {
+       "type": "cleaningSolution",
+       "left": 100,
+       "total": 100
+      },
+      {
+       "type": "dustBag",
+       "left": 2031,
+       "total": 3000
+      },
+      {
+       "type": "handFilter",
+       "left": 30000,
+       "total": 30000
+      },
+      {
+       "type": "strainer",
+       "left": 1800,
+       "total": 1800
+      },
+      {
+       "type": "sewageBox",
+       "left": 3600,
+       "total": 3600
+      }
+     ]
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_life_span.py:43-67",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 835,
+   "note": "superset of component types; a T9+ request asks for brush, heap, sideBrush, unitCare only (hardware/lhbd50.py:147-156)"
+  },
+  {
+   "command": "getSpeed",
+   "direction": "response",
+   "topic_template": "iot/p2p/getSpeed/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "speed": 2
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_fan_speed.py:17-17",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 145
+  },
+  {
+   "command": "getWaterInfo",
+   "direction": "response",
+   "topic_template": "iot/p2p/getWaterInfo/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "amount": 2
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_water_info.py:31-31",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 146
+  },
+  {
+   "command": "getWaterInfo",
+   "direction": "response",
+   "topic_template": "iot/p2p/getWaterInfo/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "amount": 1,
+      "enable": 1
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_water_info.py:33-33",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 157,
+   "note": "with mop plate attached (enable=1)"
+  },
+  {
+   "command": "getAutoEmpty",
+   "direction": "response",
+   "topic_template": "iot/p2p/getAutoEmpty/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "enable": 1,
+      "frequency": "10"
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_auto_empty.py:23-23",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 163
+  },
+  {
+   "command": "getAutoEmpty",
+   "direction": "response",
+   "topic_template": "iot/p2p/getAutoEmpty/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "enable": 1,
+      "frequency": "auto"
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_auto_empty.py:39-39",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 165
+  },
+  {
+   "command": "setAutoEmpty",
+   "direction": "response",
+   "topic_template": "iot/p2p/setAutoEmpty/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok"
+    }
+   },
+   "source": "deebot-client/tests/commands/json/__init__.py:57-59",
+   "provenance": "assembled: success body without data",
+   "payload_bytes": 126
+  },
+  {
+   "command": "getCachedMapInfo",
+   "direction": "response",
+   "topic_template": "iot/p2p/getCachedMapInfo/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "enable": 1,
+      "info": [
+       {
+        "mid": "199390082",
+        "index": 0,
+        "status": 1,
+        "using": 1,
+        "built": 1,
+        "name": "Erdgeschoss"
+       },
+       {
+        "mid": "722607162",
+        "index": 3,
+        "status": 0,
+        "using": 0,
+        "built": 0,
+        "name": ""
+       },
+       {
+        "mid": "722607178",
+        "index": 3,
+        "status": 0,
+        "using": 0,
+        "built": 1,
+        "name": ""
+       }
+      ]
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/map/test_cached_map_info.py:37,43-71",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 379,
+   "note": "expected_mid inlined"
+  },
+  {
+   "command": "getMapSet",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMapSet/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "type": "ar",
+      "count": 7,
+      "mid": "199390082",
+      "msid": "8",
+      "subsets": [
+       {
+        "mssid": "7"
+       },
+       {
+        "mssid": "12"
+       },
+       {
+        "mssid": "17"
+       },
+       {
+        "mssid": "14"
+       },
+       {
+        "mssid": "10"
+       },
+       {
+        "mssid": "11"
+       },
+       {
+        "mssid": "13"
+       }
+      ]
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/map/test_init.py:177-198",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 302,
+   "note": "mid/msid inlined; rooms"
+  },
+  {
+   "command": "getMapSet",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMapSet/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "type": "vw",
+      "mid": "1132127808",
+      "batid": "lohgbd",
+      "serial": 1,
+      "index": 1,
+      "subsets": "XQAABABKAAAAAC2WwEHwYhHX6tw2FeZC6xrq6vMnCbIHn24XWkCfMo5aBq/u/ucF6zdYzFkR6WdJiSWdWFww2d2gAA==",
+      "infoSize": 74
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/map/test_init.py:238-246",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 323,
+   "note": "virtual walls (type vw), subsets LZMA+base64 compressed"
+  },
+  {
+   "command": "getMapSet",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMapSet/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "type": "mw",
+      "mid": "199390082",
+      "batid": "fbfebf",
+      "serial": 1,
+      "index": 1,
+      "subsets": "XQAABABBAAAAAC2WwEIwUhHX3vfFDfs1H1PUqtdWgakwVnMBz3Bb3yaoE5OYkdYA",
+      "infoSize": 65
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/map/test_init.py:264-272",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 294,
+   "note": "no-mop zones (type mw)"
+  },
+  {
+   "command": "getMapSubSet",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMapSubSet/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "type": "ar",
+      "mssid": "7",
+      "value": "-442,2910;-442,982;1214,982;1214,2910",
+      "subtype": "1",
+      "connections": "12",
+      "mid": "199390082"
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/map/test_init.py:149-163,179",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 258,
+   "note": "_getMapSubSet_room_valid_response(room_value, 7) inlined"
+  },
+  {
+   "command": "getMapSubSet",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMapSubSet/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "type": "ar",
+      "connections": "7,",
+      "seqIndex": 0,
+      "seq": 0,
+      "count": 0,
+      "totalCount": 50,
+      "index": 0,
+      "cleanset": "1,0,2",
+      "valueSize": 633,
+      "compress": 1,
+      "center": "-6775,-9225",
+      "mssid": "8",
+      "value": "XQAABACZAAAAABaOQmW9Bsibxz42rKUpGlV7Rr4D1S/9x9mDa60v4J1BKrEsnk34EAt6X5gKkxwYzfOu3T8GAPpmIy5o4A==",
+      "mid": "98100521",
+      "subtype": "15",
+      "name": "Levin"
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/map/test_init.py:33-36,50,72-92",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 460,
+   "note": "compressed variant, parametrisation 'Compressed' + 'Custom subtype' inlined"
+  },
+  {
+   "command": "getMajorMap",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMajorMap/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "mid": "199390082",
+      "pieceWidth": 100,
+      "pieceHeight": 100,
+      "cellWidth": 8,
+      "cellHeight": 8,
+      "pixel": 50,
+      "value": "1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,3378526980,2963288214,2739565817,729228561,2452519304,1295764014,1295764014,1295764014,2753376360,329080101,952462272,3648890579,412193448,1540631558,1295764014,1295764014,1561391782,1081327924,1096350476,2860639280,37066625,86907282,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014"
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/map/test_major_map.py:23-31",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 934,
+   "note": "64 CRC32 values (8x8 pieces of 100x100 cells)"
+  },
+  {
+   "command": "getMapTrace",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMapTrace/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "tid": "173207",
+      "totalCount": 160,
+      "traceStart": 0,
+      "pointCount": 200,
+      "traceValue": "REMOVED"
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/map/test_init.py:571-588",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 222,
+   "note": "traceValue is the literal placeholder 'REMOVED' in the source"
+  },
+  {
+   "command": "getPos",
+   "direction": "response",
+   "topic_template": "iot/p2p/getPos/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "deebotPos": {
+       "x": -379,
+       "y": -359,
+       "a": 43,
+       "invalid": 0
+      },
+      "chargePos": [
+       {
+        "x": -379,
+        "y": -359,
+        "a": 43,
+        "t": 3,
+        "invalid": 0
+       }
+      ]
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_pos.py:33-36",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 245
+  },
+  {
+   "command": "getPos",
+   "direction": "response",
+   "topic_template": "iot/p2p/getPos/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "chargePos": [
+       {
+        "a": -91,
+        "invalid": 0,
+        "t": 3,
+        "x": 5,
+        "y": 649
+       }
+      ],
+      "deebotPos": {
+       "a": 0,
+       "invalid": 1,
+       "x": 0,
+       "y": 0
+      }
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_pos.py:26-29",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 235,
+   "note": "robot position invalid (not localised)"
+  },
+  {
+   "command": "getError",
+   "direction": "response",
+   "topic_template": "iot/p2p/getError/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "code": [
+       0
+      ]
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_error.py:23-23",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 146
+  },
+  {
+   "command": "getError",
+   "direction": "response",
+   "topic_template": "iot/p2p/getError/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "code": [
+       105
+      ]
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_error.py:26-26",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 148,
+   "note": "105 = stuck"
+  },
+  {
+   "command": "getNetInfo",
+   "direction": "response",
+   "topic_template": "iot/p2p/getNetInfo/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "ip": "192.168.1.100",
+      "ssid": "WLAN",
+      "rssi": "-61",
+      "wkVer": "0.1.2",
+      "mac": "AA:BB:CC:DD:EE:FF"
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_network.py:15-21",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 225
+  },
+  {
+   "command": "getVolume",
+   "direction": "response",
+   "topic_template": "iot/p2p/getVolume/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "volume": 2,
+      "total": 10
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_volume.py:14-14",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 157
+  },
+  {
+   "command": "getCarpertPressure",
+   "direction": "response",
+   "topic_template": "iot/p2p/getCarpertPressure/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "enable": 1
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_carpet.py:12-19",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 146,
+   "note": "parametrised value=True"
+  },
+  {
+   "command": "getTrueDetect",
+   "direction": "response",
+   "topic_template": "iot/p2p/getTrueDetect/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "enable": 1
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_true_detect.py:12-19",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 146,
+   "note": "parametrised value=True"
+  },
+  {
+   "command": "getAdvancedMode",
+   "direction": "response",
+   "topic_template": "iot/p2p/getAdvancedMode/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "enable": 1
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_advanced_mode.py:12-19",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 146,
+   "note": "parametrised value=True"
+  },
+  {
+   "command": "getBreakPoint",
+   "direction": "response",
+   "topic_template": "iot/p2p/getBreakPoint/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "enable": 1
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_continuous_cleaning.py:12-19",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 146,
+   "note": "parametrised value=True"
+  },
+  {
+   "command": "getMultiMapState",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMultiMapState/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "enable": 1
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_mulitmap_state.py:12-19",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 146,
+   "note": "parametrised value=True"
+  },
+  {
+   "command": "getCleanPreference",
+   "direction": "response",
+   "topic_template": "iot/p2p/getCleanPreference/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "enable": 1
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_clean_preference.py:12-19",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 146,
+   "note": "parametrised value=True"
+  },
+  {
+   "command": "getCleanCount",
+   "direction": "response",
+   "topic_template": "iot/p2p/getCleanCount/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "count": 2
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_clean_count.py:13-13",
+   "provenance": "assembled: body.data verbatim from the test, envelope (header, code/msg) from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 145
+  },
+  {
+   "command": "getOta",
+   "direction": "response",
+   "topic_template": "iot/p2p/getOta/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "autoSwitch": 1,
+      "supportAuto": 1,
+      "ver": "1.7.2",
+      "status": "idle",
+      "progress": 0
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_ota.py:20-31",
+   "provenance": "assembled: body.data from the test with its variables/parametrisation inlined by hand, envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 209,
+   "note": "parametrised auto_enabled/support_auto=True"
+  },
+  {
+   "command": "playSound",
+   "direction": "response",
+   "topic_template": "iot/p2p/playSound/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok"
+    }
+   },
+   "source": "deebot-client/tests/commands/json/__init__.py:57-59",
+   "provenance": "assembled: success body without data",
+   "payload_bytes": 126
+  },
+  {
+   "command": "setRelocationState",
+   "direction": "response",
+   "topic_template": "iot/p2p/setRelocationState/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok"
+    }
+   },
+   "source": "deebot-client/tests/commands/json/__init__.py:57-59",
+   "provenance": "assembled: success body without data",
+   "payload_bytes": 126
+  },
+  {
+   "command": "*",
+   "direction": "response",
+   "topic_template": "iot/p2p/*/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 500,
+     "msg": "fail"
+    }
+   },
+   "source": "deebot-client/tests/commands/json/__init__.py:62-64",
+   "provenance": "assembled: generic robot-side failure body used by every execute-command test",
+   "payload_bytes": 130
+  },
+  {
+   "command": "getMajorMap",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMajorMap/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "mid": "1132127808",
+      "pieceWidth": 100,
+      "pieceHeight": 100,
+      "cellWidth": 8,
+      "cellHeight": 8,
+      "pixel": 50,
+      "value": "1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,2998807512,360128560,369397284,1295764014,1295764014,1295764014,1295764014,1295764014,3559776670,1727671436,1921229554,1295764014,1295764014,1295764014,1295764014,1295764014,4036787402,1564564697,1307495088,1295764014,1295764014,1295764014,1295764014,1295764014,30638198,487720185,3165113179,1295764014,1295764014,1295764014,1295764014,1295764014,3614459914,376640576,2782182568,1295764014,1295764014,1295764014"
+     }
+    }
+   },
+   "source": "deebot-client/tests/data/map/test_1.py:26",
+   "provenance": "reconstructed: field values verbatim from a recorded event sequence (DEVICE_CLASS yna5xi, tests/data/map/test_1.py:17); wire field names per deebot-client/deebot_client/commands/json/map/__init__.py:324-390 and map/major_map.py; envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 937,
+   "note": "15 of 64 pieces are non-empty"
+  },
+  {
+   "command": "getMinorMap",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMinorMap/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "mid": "1132127808",
+      "pieceIndex": 26,
+      "pieceValue": "XQAABAAQJwAAAABv/f//o7f/Rz5IFXI5YVG4kijmo4YH+e7kHoLTL8U6OwczrMl+5Cn+j6EvprKUdquBVZgFpQToAHLTz2AlAA==",
+      "type": "ol"
+     }
+    }
+   },
+   "source": "deebot-client/tests/data/map/test_1.py:119",
+   "provenance": "reconstructed: field values verbatim from a recorded event sequence (DEVICE_CLASS yna5xi, tests/data/map/test_1.py:17); wire field names per deebot-client/deebot_client/commands/json/map/__init__.py:324-390 and map/major_map.py; envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 298,
+   "note": "pieceValue = base64(LZMA(100x100 bytes))"
+  },
+  {
+   "command": "getMinorMap",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMinorMap/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "mid": "1132127808",
+      "pieceIndex": 27,
+      "pieceValue": "XQAABAAQJwAAAABv/f//o7f/Rz5IFXI5YVG4kijmo4YH+e7kHoLTL8U6OoLNmPkOR/iAKW494L6pU5z5weGz1LDuY+9sN12pb+fQQ6KxxRd6/vNOGnbZaGVn+xYVn7SJGugVyEhrIT8A62bQxjIeETOCqCkvFufRmAZauPeS6A1no+YyTf1GiP5t9QCqi8Zy9kyh/543wBWoL3qLjpSRH8YLZKsAezhwAW5oxW4A",
+      "type": "ol"
+     }
+    }
+   },
+   "source": "deebot-client/tests/data/map/test_1.py:143",
+   "provenance": "reconstructed: field values verbatim from a recorded event sequence (DEVICE_CLASS yna5xi, tests/data/map/test_1.py:17); wire field names per deebot-client/deebot_client/commands/json/map/__init__.py:324-390 and map/major_map.py; envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 430,
+   "note": "pieceValue = base64(LZMA(100x100 bytes))"
+  },
+  {
+   "command": "getMinorMap",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMinorMap/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "mid": "1132127808",
+      "pieceIndex": 28,
+      "pieceValue": "XQAABAAQJwAAAABv/f//o7f/Rz5IFXI5YVG4kijmo4YH+e7kHoLTL8U6O/tP7Y2EYYVDkNYQ8LR1ByAxWv3mdF+TTjdYkU6qYd1k9vps4CYGibMeVCmQFUjplKR+PheFK+l5+yPnp9MA",
+      "type": "ol"
+     }
+    }
+   },
+   "source": "deebot-client/tests/data/map/test_1.py:194",
+   "provenance": "reconstructed: field values verbatim from a recorded event sequence (DEVICE_CLASS yna5xi, tests/data/map/test_1.py:17); wire field names per deebot-client/deebot_client/commands/json/map/__init__.py:324-390 and map/major_map.py; envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 338,
+   "note": "pieceValue = base64(LZMA(100x100 bytes))"
+  },
+  {
+   "command": "getMapTrace",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMapTrace/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "tid": "173207",
+      "totalCount": 4739,
+      "traceStart": 0,
+      "pointCount": 200,
+      "traceValue": "XQAABADoAwAAAAAAAEINQkt4BmELocLzQwjmT1Njwlrk9CovzBCzC3LpPT3rXO6nYWr5WmICwI2TJGOldXPb4Ub5BHFynepTObhKC2Tox787y206axT1vhaD2/P7F4WVMw5lXOY9pltSNQgn76ILc0vnjKCyNxzKUj4B+WrweCmfcFDbpKYTYJygDSJEVxSCeHXrBVLYM31ExWSm7EPUeqMJYpXFTDbH/bWnYi8uQyrkb9Wm9lHXiEXbOg1CkXLxU+9VUP8vNgcHmxuDw+F8DWGxKFTzK76xrPp2z/dfKH+qkKejPEDA9lF9vALsBoxBum1zLbxbSEixaks0DpmntOxe5qIb/6JMwJBe6RHdsNBRGWYzIH3Oc14HctC74aUt3OI283x9lu8MeLakyV+GZoSExQ9mR4ZDJxCeFgkM+iaYAeXGo1+Nb1vUBLtYyUNreNOzjlI/0GMgLlhQFJgbIs4gCeK6LyshxR5wfCgLThzBwRoP7H5JXfzzP0nOjbG7nkJNmEGNzniRhRyjSVSM/73thyYnvQLsoowJGaNFw2vLZRhJuTJ/1g4XV7cSYQljCNKeY4xtlDMiunnsPAOkN4Xr1vbTCoaDmFxdpKnw3fEveVRiVoZ4A0RpRLTjfR1hilN31LbhyW4lTxCsAHaJyMmoRt7xX+bEZGhQjnGP1qh9M14z6HtDikodzSxODQ/qBW2xxTX0Ufi8NfoeM/vGVY0Y6lypoD5O2OYASCkmxalbb7oOnsHxePpiUDMrk4JPvWXbQU+hlPYs0r88f5J2Y8auzIeoReOke1met+Wigd8l85uRdaMRjFyEX9hHo7EBAc+K7o8="
+     }
+    }
+   },
+   "source": "deebot-client/tests/data/map/test_1.py:114",
+   "provenance": "reconstructed: field values verbatim from a recorded event sequence (DEVICE_CLASS yna5xi, tests/data/map/test_1.py:17); wire field names per deebot-client/deebot_client/commands/json/map/__init__.py:324-390 and map/major_map.py; envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 1056,
+   "note": "tid/pointCount taken from tests/commands/json/map/test_init.py:581-584"
+  },
+  {
+   "command": "getMapTrace",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMapTrace/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "tid": "173207",
+      "totalCount": 4739,
+      "traceStart": 200,
+      "pointCount": 200,
+      "traceValue": "XQAABADoAwAAACYAE0gB8D7Fr+Y1fhSFbwP2VgxT307ev0J0gP6ExAicwgr9TBNLiFjmrPlOXXvU11TaXYMsGp5XcHW8z0hvQSoOrlS6meLm4THCE5Qm2ufY103i+c+0KtXMwnL7wv3W1dTt1Q9EqIWHP1BU7gNhwY3u5yB0QHTHbLQoLSlzGgZrPKoFEWGTmy+uqF93TDug9mcUNPnVdU27lkB2vosDR5ArMALOpzgRrmzUwgDRCVsQpsbrHDT23P2y88AibK8RSSfW23PzSE6wXNrt3dmsLIhTVvsye/c3LrGOD2MNYFhKpEpL4IswcPbHKMR1dezFHHYC38TLIYrqlgUOK5H4OziGC5IYeJ6NMh3qmO1dcu+3MowYDnLpM9XlRKifnZrRxVo2gbtQeKvZZxTWBeOp5tUCfMffrdrXsAI+w1svaqvzYDRBvL/RszU6JlRoS6UGte7HYKbwhg2POKActTecQKKAiTxZvqVmBkiTvyQkgX/9bAF3l8V1t1hF8qY11TegAQmgExnMUYDf5t3oI0UgtsacA3OUjGnjdlMUcYTuiy9nlT9ku9nZoM+swz1SjlqISV2YJGN5cJxYxH2BUtj7Vbkv8I/g0g37cy1rKs7bRixIMyac61CkSmW7fgm4ajIQYE48oStouMg1KFApDVeyxlmZxp7NMYXNZt2sHr07E+6ZaTm+D+u2s5gnuTH9GnIRnMT5KOtAd6E59bTaNl0D8YeXxlMLxsWuQmsquDgAMGXnzumtOg=="
+     }
+    }
+   },
+   "source": "deebot-client/tests/data/map/test_1.py:138",
+   "provenance": "reconstructed: field values verbatim from a recorded event sequence (DEVICE_CLASS yna5xi, tests/data/map/test_1.py:17); wire field names per deebot-client/deebot_client/commands/json/map/__init__.py:324-390 and map/major_map.py; envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 986,
+   "note": "tid/pointCount taken from tests/commands/json/map/test_init.py:581-584"
+  },
+  {
+   "command": "getMapSubSet",
+   "direction": "response",
+   "topic_template": "iot/p2p/getMapSubSet/{did}/lhbd50/{res}/helperbot/bumper/helperbot/p/{reqid}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "code": 0,
+     "msg": "ok",
+     "data": {
+      "type": "ar",
+      "mssid": "5",
+      "value": "-1074,-474;-574,-474;-424,-624;-424,-674;-374,-724;-374,-1224;925,-1224;975,-1274;975,-1624;1025,-1574;1025,-1524;1075,-1474;1775,-1474;1775,-774;1825,-724;1875,-724;1925,-774;1925,-1174;2525,-1174;2525,175;2175,175;2125,225;2175,275;2325,275;2325,475;2225,475;2175,525;2225,575;2475,575;2475,675;2525,725;2575,675;2575,275;3425,275;3425,775;3175,775;3125,825;3125,875;3175,925;3425,925;3425,1925;3125,1925;3075,1975;3075,2125;2925,2125;2875,2175;2875,2475;1675,2475;1675,2175;1625,2125;1575,2175;1575,2525;425,2525;425,1875;375,1825;-1074,1825",
+      "name": "Wohnzimmer",
+      "subtype": "0",
+      "connections": "",
+      "mid": "1132127808"
+     }
+    }
+   },
+   "source": "deebot-client/tests/data/map/test_1.py:147",
+   "provenance": "reconstructed: field values verbatim from a recorded event sequence (DEVICE_CLASS yna5xi, tests/data/map/test_1.py:17); wire field names per deebot-client/deebot_client/commands/json/map/__init__.py:324-390 and map/major_map.py; envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 784,
+   "note": "subtype/connections are placeholders (not present in the recorded event)"
+  },
+  {
+   "command": "onBattery",
+   "direction": "event",
+   "topic_template": "iot/atr/onBattery/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304637391896",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "value": 49,
+      "isLow": 0
+     }
+    }
+   },
+   "source": "deebot-client/tests/messages/json/test_battery.py:10-23",
+   "provenance": "assembled: complete message from the test, percentage=49 inlined",
+   "payload_bytes": 136
+  },
+  {
+   "command": "reportStats",
+   "direction": "event",
+   "topic_template": "iot/atr/reportStats/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1662017348913",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "cid": "391593403",
+      "type": "spotArea",
+      "stop": 1,
+      "mapCount": 17,
+      "area": 24,
+      "time": 1736,
+      "start": "1662015610",
+      "content": "0,4,2,12",
+      "stopReason": 3
+     }
+    }
+   },
+   "source": "deebot-client/tests/messages/json/test_stats.py:21-31,57-67",
+   "provenance": "verbatim: data and header literals of the test",
+   "payload_bytes": 253
+  },
+  {
+   "command": "reportStats",
+   "direction": "event",
+   "topic_template": "iot/atr/reportStats/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1662017348913",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "cid": "1897815235",
+      "type": "spotArea",
+      "stop": 0
+     }
+    }
+   },
+   "source": "deebot-client/tests/messages/json/test_stats.py:42,57-67",
+   "provenance": "verbatim",
+   "payload_bytes": 161,
+   "note": "job still running (stop=0)"
+  },
+  {
+   "command": "onStats",
+   "direction": "event",
+   "topic_template": "iot/atr/onStats/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1662017348913",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "area": 2,
+      "time": 89,
+      "cid": "2002066096",
+      "start": "1744009746",
+      "type": "auto",
+      "enablePowerMop": 1,
+      "powerMopType": 2,
+      "aiopen": 1,
+      "aitypes": [
+       9
+      ],
+      "avoidCount": 1
+     }
+    }
+   },
+   "source": "deebot-client/tests/messages/json/test_stats.py:76-87,125-135",
+   "provenance": "verbatim",
+   "payload_bytes": 264,
+   "note": "captured from a newer model (powerMop fields); a T9+ sends area/time/cid/start/type"
+  },
+  {
+   "command": "onAutoEmpty",
+   "direction": "event",
+   "topic_template": "iot/atr/onAutoEmpty/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 60,
+     "ts": "1734719921057",
+     "ver": "0.0.1",
+     "fwVer": "1.30.0",
+     "hwVer": "0.1.1",
+     "wkVer": "0.1.54"
+    },
+    "body": {
+     "data": {
+      "status": 0,
+      "enable": 1,
+      "frequency": "auto"
+     }
+    }
+   },
+   "source": "deebot-client/tests/messages/json/test_auto_empty.py:11-38",
+   "provenance": "assembled: complete message from the test, enable=True/frequency='auto' inlined",
+   "payload_bytes": 173
+  },
+  {
+   "command": "onAutoEmpty",
+   "direction": "event",
+   "topic_template": "iot/atr/onAutoEmpty/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 60,
+     "ts": "1734719921057",
+     "ver": "0.0.1",
+     "fwVer": "1.30.0",
+     "hwVer": "0.1.1",
+     "wkVer": "0.1.54"
+    },
+    "body": {
+     "data": {
+      "status": 0,
+      "enable": 1
+     }
+    }
+   },
+   "source": "deebot-client/tests/messages/json/test_auto_empty.py:11-36",
+   "provenance": "assembled: frequency=None variant (older stations report no frequency)",
+   "payload_bytes": 154
+  },
+  {
+   "command": "onMajorMap",
+   "direction": "event",
+   "topic_template": "iot/atr/onMajorMap/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 60,
+     "ts": "1758910287614",
+     "ver": "0.0.1",
+     "fwVer": "1.34.0",
+     "hwVer": "0.1.1",
+     "wkVer": "0.1.54"
+    },
+    "body": {
+     "data": {
+      "mid": "1132127808",
+      "pieceWidth": 100,
+      "pieceHeight": 100,
+      "cellWidth": 8,
+      "cellHeight": 8,
+      "pixel": 50,
+      "value": "1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,1295764014,817288174,3571566673,2120918229,1295764014,1295764014,1295764014,1295764014,1295764014,4119863044,3345372489,1125149782,1295764014,1295764014,1295764014,1295764014,1295764014,2826859129,3628293953,1436915986,1295764014,1295764014,1295764014,1295764014,1295764014,3857336909,2692517274,3424129059,1295764014,1295764014,1295764014,1295764014,1295764014,2514771601,2675258590,3347634930,1295764014,1295764014,1295764014",
+      "type": "ol"
+     }
+    }
+   },
+   "source": "deebot-client/tests/messages/json/map/test_init.py:52-141",
+   "provenance": "assembled: complete message from the test (value joined as the test does)",
+   "payload_bytes": 951
+  },
+  {
+   "command": "onMinorMap",
+   "direction": "event",
+   "topic_template": "iot/atr/onMinorMap/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "mid": "1132127808",
+      "pieceIndex": 26,
+      "pieceValue": "XQAABAAQJwAAAABv/f//o7f/Rz5IFXI5YVG4kijmo4YH+e7kHoLTL8U6OwczrMl+5Cn+j6EvprKUdquBVZgFpQToAHLTz2AlAA=="
+     }
+    }
+   },
+   "source": "deebot-client/tests/data/map/test_1.py:119",
+   "provenance": "reconstructed: field values verbatim from a recorded event sequence (DEVICE_CLASS yna5xi, tests/data/map/test_1.py:17); wire field names per deebot-client/deebot_client/commands/json/map/__init__.py:324-390 and map/major_map.py; envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 266,
+   "note": "onMinorMap carries no 'type' (deebot_client/commands/json/map/__init__.py:384)"
+  },
+  {
+   "command": "onMapTrace",
+   "direction": "event",
+   "topic_template": "iot/atr/onMapTrace/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "tid": "173207",
+      "totalCount": 4739,
+      "traceStart": 200,
+      "pointCount": 200,
+      "traceValue": "XQAABADoAwAAACYAE0gB8D7Fr+Y1fhSFbwP2VgxT307ev0J0gP6ExAicwgr9TBNLiFjmrPlOXXvU11TaXYMsGp5XcHW8z0hvQSoOrlS6meLm4THCE5Qm2ufY103i+c+0KtXMwnL7wv3W1dTt1Q9EqIWHP1BU7gNhwY3u5yB0QHTHbLQoLSlzGgZrPKoFEWGTmy+uqF93TDug9mcUNPnVdU27lkB2vosDR5ArMALOpzgRrmzUwgDRCVsQpsbrHDT23P2y88AibK8RSSfW23PzSE6wXNrt3dmsLIhTVvsye/c3LrGOD2MNYFhKpEpL4IswcPbHKMR1dezFHHYC38TLIYrqlgUOK5H4OziGC5IYeJ6NMh3qmO1dcu+3MowYDnLpM9XlRKifnZrRxVo2gbtQeKvZZxTWBeOp5tUCfMffrdrXsAI+w1svaqvzYDRBvL/RszU6JlRoS6UGte7HYKbwhg2POKActTecQKKAiTxZvqVmBkiTvyQkgX/9bAF3l8V1t1hF8qY11TegAQmgExnMUYDf5t3oI0UgtsacA3OUjGnjdlMUcYTuiy9nlT9ku9nZoM+swz1SjlqISV2YJGN5cJxYxH2BUtj7Vbkv8I/g0g37cy1rKs7bRixIMyac61CkSmW7fgm4ajIQYE48oStouMg1KFApDVeyxlmZxp7NMYXNZt2sHr07E+6ZaTm+D+u2s5gnuTH9GnIRnMT5KOtAd6E59bTaNl0D8YeXxlMLxsWuQmsquDgAMGXnzumtOg=="
+     }
+    }
+   },
+   "source": "deebot-client/tests/data/map/test_1.py:138",
+   "provenance": "reconstructed: field values verbatim from a recorded event sequence (DEVICE_CLASS yna5xi, tests/data/map/test_1.py:17); wire field names per deebot-client/deebot_client/commands/json/map/__init__.py:324-390 and map/major_map.py; envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 966
+  },
+  {
+   "command": "onPos",
+   "direction": "event",
+   "topic_template": "iot/atr/onPos/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "deebotPos": {
+       "x": 1477,
+       "y": -1296,
+       "a": 0,
+       "invalid": 0
+      },
+      "chargePos": [
+       {
+        "x": -377,
+        "y": -365,
+        "a": 44,
+        "t": 1,
+        "invalid": 0
+       }
+      ]
+     }
+    }
+   },
+   "source": "deebot-client/tests/data/map/test_1.py:20 (values); wire shape deebot-client/tests/commands/json/test_pos.py:33-36",
+   "provenance": "reconstructed: field values verbatim from a recorded event sequence (DEVICE_CLASS yna5xi, tests/data/map/test_1.py:17); wire field names per deebot-client/deebot_client/commands/json/map/__init__.py:324-390 and map/major_map.py; envelope from deebot-client/tests/helpers/__init__.py:37-44",
+   "payload_bytes": 225,
+   "note": "chargePos.t is a placeholder"
+  },
+  {
+   "command": "onChargeState",
+   "direction": "event",
+   "topic_template": "iot/atr/onChargeState/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "isCharging": 1,
+      "mode": "slot"
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_charge_state.py:22 (isCharging flipped to 1)",
+   "provenance": "synthetic: no on* fixture in any clone; body.data copied from the getX response fixture named in source",
+   "payload_bytes": 144
+  },
+  {
+   "command": "onCleanInfo",
+   "direction": "event",
+   "topic_template": "iot/atr/onCleanInfo/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "trigger": "none",
+      "state": "idle"
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_clean.py:32",
+   "provenance": "synthetic: no on* fixture in any clone; body.data copied from the getX response fixture named in source",
+   "payload_bytes": 147
+  },
+  {
+   "command": "onCleanInfo_V2",
+   "direction": "event",
+   "topic_template": "iot/atr/onCleanInfo_V2/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "trigger": "none",
+      "state": "washing",
+      "cleanState": {
+       "cid": "122",
+       "router": "plan",
+       "motionState": "pause",
+       "content": {
+        "subContent": {
+         "type": "auto"
+        }
+       },
+       "cmode": 2
+      }
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_clean.py:44-54",
+   "provenance": "synthetic: no on* fixture in any clone; body.data copied from the getX response fixture named in source",
+   "payload_bytes": 266,
+   "note": "event name onCleanInfo_V2 occurs in NO clone (grep); listed because the task names it"
+  },
+  {
+   "command": "onError",
+   "direction": "event",
+   "topic_template": "iot/atr/onError/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "code": [
+       105
+      ]
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_error.py:26",
+   "provenance": "synthetic: no on* fixture in any clone; body.data copied from the getX response fixture named in source",
+   "payload_bytes": 128
+  },
+  {
+   "command": "onWaterInfo",
+   "direction": "event",
+   "topic_template": "iot/atr/onWaterInfo/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "amount": 2,
+      "enable": 0
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_water_info.py:31,40",
+   "provenance": "synthetic: no on* fixture in any clone; body.data copied from the getX response fixture named in source",
+   "payload_bytes": 137
+  },
+  {
+   "command": "onSpeed",
+   "direction": "event",
+   "topic_template": "iot/atr/onSpeed/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "speed": 0
+     }
+    }
+   },
+   "source": "deebot-client/tests/commands/json/test_fan_speed.py:17 (value changed)",
+   "provenance": "synthetic: no on* fixture in any clone; body.data copied from the getX response fixture named in source",
+   "payload_bytes": 125
+  },
+  {
+   "command": "onEvt",
+   "direction": "event",
+   "topic_template": "iot/atr/onEvt/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "code": 1007
+     }
+    }
+   },
+   "source": "none - no onEvt payload in any clone",
+   "provenance": "synthetic: shape unknown, placeholder only",
+   "payload_bytes": 127,
+   "note": "UNVERIFIED - must come from a hardware capture"
+  },
+  {
+   "command": "onFwBuryPoint-bd_sysinfo",
+   "direction": "event",
+   "topic_template": "iot/atr/onFwBuryPoint-bd_sysinfo/{did}/lhbd50/{res}/j",
+   "payload": {
+    "header": {
+     "pri": 1,
+     "tzm": 480,
+     "ts": "1304623069888",
+     "ver": "0.0.1",
+     "fwVer": "1.8.2",
+     "hwVer": "0.1.1"
+    },
+    "body": {
+     "data": {
+      "gid": "<gid>",
+      "rid": "<rid>",
+      "content": "{\"rn\":\"bd_sysinfo\",\"d\":{\"body\":{\"data\":{\"d_val\":\"[{\\\"uptime\\\":\\\" 10:00:00 up 1 day, 2:03, 0 users, load average: 1.00, 1.00, 1.00\\\",\\\"signal\\\":-50,\\\"meminfo\\\":\\\"100,200\\\",\\\"pos\\\":\\\"0,0\\\"}]\"}}}}"
+     }
+    }
+   },
+   "source": "structure inferred from the parser: ecovacs-deebot-js/library/ecovacsMessageDispatcher.js:1083-1113 and library/managers/botState.js:1154-1163",
+   "provenance": "synthetic: no captured onFwBuryPoint payload in any clone; nesting (content -> rn, d.body.data.d_val) follows the parser",
+   "payload_bytes": 391,
+   "note": "UNVERIFIED values; event names listed at ecovacsMessageDispatcher.js:96-114"
+  },
+  {
+   "command": "getBattery",
+   "direction": "response",
+   "topic_template": "REST POST /api/iot/devmanager.do (not MQTT)",
+   "payload": {
+    "id": "ajfs",
+    "ret": "ok",
+    "resp": {
+     "body": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+       "value": 87,
+       "isLow": 0
+      }
+     },
+     "header": {
+      "pri": 1,
+      "tzm": 480,
+      "ts": "1794642859155",
+      "ver": "0.0.1",
+      "fwVer": "1.8.2",
+      "hwVer": "0.1.1"
+     }
+    }
+   },
+   "source": "scratchpad/agentI/feas/out/probe2.json step raw_devmanager_getBattery",
+   "provenance": "observed: Bumper's HTTP answer in the probe run",
+   "payload_bytes": 215
+  },
+  {
+   "command": "getBattery",
+   "direction": "response",
+   "topic_template": "REST POST /api/iot/devmanager.do (not MQTT)",
+   "payload": {
+    "id": "XsFN",
+    "errno": 500,
+    "ret": "fail",
+    "debug": "wait for response timed out"
+   },
+   "source": "scratchpad/agentI/feas/out/probe2.json step raw_devmanager_robot_offline",
+   "provenance": "observed: Bumper's HTTP answer in the probe run",
+   "payload_bytes": 83
+  }
+ ]
+}
